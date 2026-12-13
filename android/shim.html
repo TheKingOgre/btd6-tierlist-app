@@ -1,0 +1,21 @@
+<script>
+/* Solo en el APK: el botón «Exportar copia» y las imágenes PNG se guardan en Descargas a través de Android. */
+if (window.AndroidBridge) {
+  window.claude = {
+    use: function (n) {
+      if (n !== 'downloads') return Promise.resolve(null);
+      return Promise.resolve({
+        save: async function (o) {
+          var d = o.data, mime = 'application/octet-stream', b64;
+          if (typeof d === 'string') { mime = 'application/json'; b64 = btoa(unescape(encodeURIComponent(d))); }
+          else {
+            mime = d.type || mime;
+            b64 = await new Promise(function (res, rej) { var f = new FileReader(); f.onload = function () { res(String(f.result).split(',')[1]); }; f.onerror = rej; f.readAsDataURL(d); });
+          }
+          if (AndroidBridge.save(o.filename, b64, mime) !== 'ok') throw new Error('No se pudo guardar');
+        }
+      });
+    }
+  };
+}
+</script>

@@ -1,0 +1,9 @@
+# La firma NUNCA se sube: con ella se podrían publicar actualizaciones falsas
+*.keystore
+*.jks
+clave*.txt
+android-firma/
+
+# Archivos generados al compilar
+android/out/
+*.apk
