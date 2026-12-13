@@ -854,6 +854,14 @@
   .cmb .cc.wk { background: #ffe1c4; border-color: #b4581b; color: #8a3d0c; }
   .cmb .cwk { margin: 4px 0; font-size: 12.5px; line-height: 1.35; display: flex; gap: 6px; background: #fff0dc; border: 2px solid #e2a15d; border-radius: 10px; padding: 5px 8px; }
   .cmb .cwk .ico { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  .cmb .chb { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; border: 2px solid; border-radius: 99px; padding: 1px 8px 1px 4px; white-space: nowrap; }
+  .cmb .chb .ico { width: 14px; height: 14px; }
+  .cmb .chb.si { background: #dff5d3; border-color: #3f8f2a; color: #2c6a1c; }
+  .cmb .chb.parcial { background: #fff0c9; border-color: #c08a12; color: #7a5604; }
+  .cmb .chb.no { background: #ffdcd6; border-color: #b8392a; color: #8e2417; }
+  .cmb .cch { margin: 4px 0; font-size: 12.5px; line-height: 1.35; display: flex; gap: 6px; border-radius: 10px; padding: 4px 8px; }
+  .cmb .cch .ico { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+  .cmb .cch.no { background: #ffe9e5; } .cmb .cch.parcial { background: #fff6dc; }
   .cmbe { padding: 30px; text-align: center; color: var(--muted); }
   #filters select { font: inherit; font-size: 13px; padding: 3px 6px; border: 2px solid var(--ink); border-radius: 10px; background: var(--field); }
   .dlg .box.cmbed { max-width: 560px; width: calc(100% - 32px); max-height: 90vh; overflow: auto; }
@@ -1457,7 +1465,7 @@ const COMBOS = [
   { id: 'druida-granjas', n: 'Druida de la jungla', cat: 'dinero',
     p: [{ t: 'druid', b: [1, 4, 0] }, { t: 'farm', b: [0, 0, 0], n: 3 }],
     why: 'Con Recompensa de la jungla (0-4-x), el druida da dinero y vidas al final de cada ronda, y dinero extra por cada granja de plátanos que tenga cerca.',
-    tip: 'No vale en CHIMPS, donde no hay granjas. Mejora las granjas si además quieres más plátanos.' },
+    tip: 'Mejora las granjas si además quieres más plátanos.' },
   { id: 'silas-hielo', n: 'Invierno de Silas', cat: 'heroe',
     p: [{ h: 'hero-silas' }, { t: 'ice', b: [2, 0, 4] }, { t: 'skywarden', b: [0, 2, 3] }],
     why: 'Silas es el héroe del hielo. Desde el nivel 2, los Monos de hielo de su radio lanzan fragmentos de hielo extra; desde el 5 congelan durante más tiempo, y desde el 8 aumenta el alcance de todos los Monos de hielo y de los Guardacielos con Cadena de frío (0-3-x). Su habilidad Cascada helada también sale de esas torres.',
@@ -1477,7 +1485,7 @@ const COMBOS = [
   { id: 'benjamin-bancos', n: 'Banca hackeada', cat: 'heroe',
     p: [{ h: 'hero-benjamin' }, { t: 'farm', b: [0, 3, 2], n: 2 }],
     why: 'Benjamin da dinero cada ronda y, desde el nivel 5, su Hackeo bancario hace que todos los Bancos de monos (granja 0-3-x) ganen un 5 % más. Desde el nivel 10, su habilidad duplica el dinero por globo explotado.',
-    tip: 'No vale en CHIMPS. Los bancos guardan el dinero con un 15 % de interés por ronda: cóbralos antes de que se llenen.' },
+    tip: 'Los bancos guardan el dinero con un 15 % de interés por ronda: cóbralos antes de que se llenen.' },
   { id: 'pat-rugido', n: 'Rugido de Pat', cat: 'heroe',
     p: [{ h: 'hero-pat-fusty' }, { t: 'dart', b: [0, 2, 4], n: 2 }],
     why: 'El Rugido de ánimo de Pat (nivel 3) hace que todos los monos cercanos exploten una capa más por golpe, y desde el nivel 9 también más daño. Brilla con torres que disparan muy rápido, como los Tiradores de élite (Mono de dardos 0-x-4).',
@@ -1537,8 +1545,23 @@ const COMBOS = [
   { id: 'mercado-mercantes', n: 'Mercado y mercantes', cat: 'dinero',
     p: [{ t: 'farm', b: [0, 0, 4] }, { t: 'buccaneer', b: [0, 0, 3], n: 2 }],
     why: 'El Mercado central (granja 0-0-4) da mucho dinero cada ronda y además un 10 % más de ingresos a todos los Mercantes (Bucanero 0-0-3).',
-    tip: 'No vale en CHIMPS. Los bucaneros necesitan agua.' },
+    tip: 'Los bucaneros necesitan agua.' },
 ];
+// CHIMPS: sin granjas ni dinero extra, sin poderes, sin vender y se pierde con la primera vida perdida
+const COMBO_CHIMPS = {
+  'druida-granjas': ['no', 'Sin granjas no hay combo: en CHIMPS no se pueden usar, y el dinero y las vidas del druida tampoco cuentan.'],
+  'benjamin-bancos': ['no', 'Los bancos son granjas y el dinero de Benjamin es dinero extra: nada de eso existe en CHIMPS.'],
+  'mercado-mercantes': ['no', 'En CHIMPS no hay granjas ni dinero extra.'],
+  'ezili-magos': ['no', 'El tótem cuesta vidas y en CHIMPS no puedes perder ninguna: sin tótem el combo pierde su sentido.'],
+  'trituraglobos-glaives': ['parcial', 'La chatarra no da dinero en CHIMPS, pero el combo funciona igual.'],
+};
+function chimpsOf(c) {
+  if (!c.mine) return COMBO_CHIMPS[c.id] || ['si', ''];
+  if (c.p.some(q => q.t === 'farm')) return ['no', 'Lleva granjas, que no se permiten en CHIMPS.'];
+  if (c.p.some(q => q.h === 'hero-ezili')) return ['parcial', 'El tótem de Ezili cuesta vidas: en CHIMPS no lo uses.'];
+  if (c.p.some(q => q.h === 'hero-benjamin')) return ['parcial', 'El dinero de Benjamin no cuenta en CHIMPS.'];
+  return ['si', ''];
+}
 const comboState = () => { const s = loadState('combos'); s.mine = s.mine || []; s.fav = s.fav || {}; return s; };
 const allCombos = () => [...COMBOS, ...comboState().mine.map(c => ({ ...c, mine: true, cat: 'mine' }))];
 const partId = q => q.h || q.t;
@@ -1569,6 +1592,9 @@ function renderCombos() {
   const row = document.createElement('div'); row.className = 'frow'; row.innerHTML = '<span class="lab">Tipo</span>';
   Object.entries(cats).forEach(([k, v]) => { const b = document.createElement('button'); b.textContent = v; if (k === cat) b.classList.add('on'); b.onclick = () => { ui.cmbCat = k; saveUi(); render(); }; row.appendChild(b); });
   el.appendChild(row);
+  const rc = document.createElement('div'); rc.className = 'frow'; rc.innerHTML = '<span class="lab">CHIMPS</span>';
+  [['all', 'Todos los modos'], ['ok', 'Solo los que valen en CHIMPS']].forEach(([k, v]) => { const b = document.createElement('button'); b.textContent = v; if ((ui.cmbCh || 'all') === k) b.classList.add('on'); b.onclick = () => { ui.cmbCh = k; saveUi(); render(); }; rc.appendChild(b); });
+  el.appendChild(rc);
   const used = [...new Set(allCombos().flatMap(c => c.p.map(partId)))].map(id => BY_ID[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   const r2 = document.createElement('div'); r2.className = 'frow';
   r2.innerHTML = `<span class="lab">Con</span><select id="cmbT"><option value="all">Cualquier torre o héroe</option>${used.map(it => `<option value="${it.id}"${it.id === tf ? ' selected' : ''}>${esc(it.name)}</option>`).join('')}</select>
@@ -1583,19 +1609,22 @@ function renderCombos() {
   if (cat === 'fav') list = list.filter(c => st.fav[c.id]);
   else if (cat !== 'all') list = list.filter(c => c.cat === cat);
   if (tf !== 'all') list = list.filter(c => c.p.some(q => partId(q) === tf));
+  if (ui.cmbCh === 'ok') list = list.filter(c => chimpsOf(c)[0] !== 'no');
   board.className = ''; board.innerHTML = '';
   if (!list.length) {
-    board.innerHTML = `<div class="cmbe">${cat === 'mine' ? 'Aún no has creado ningún combo. Pulsa <b>Crear mi combo</b> para guardar el tuyo.' : cat === 'fav' ? 'Marca con la estrella los combos que más uses y aparecerán aquí.' : 'Ningún combo coincide con estos filtros.'}</div>`;
+    board.innerHTML = `<div class="cmbe">${cat === 'mine' ? 'Aún no has creado ningún combo. Pulsa <b>Crear mi combo</b> para guardar el tuyo.' : cat === 'fav' ? 'Marca con la estrella los combos que más uses y aparecerán aquí.' : ui.cmbCh === 'ok' && cat === 'dinero' ? 'Ningún combo de dinero vale en CHIMPS: allí solo se gana dinero explotando globos.' : 'Ningún combo coincide con estos filtros.'}</div>`;
     return;
   }
   const g = document.createElement('div'); g.className = 'cmbs'; board.appendChild(g);
   list.forEach(c => {
+    const [chv, cht] = chimpsOf(c), CHL = { si: 'Vale en CHIMPS', parcial: 'CHIMPS: con matices', no: 'No vale en CHIMPS' };
     const card = document.createElement('div'); card.className = 'cmb' + (c.mine ? ' mine' : ''); card.dataset.c = c.id;
     card.innerHTML = `<div class="ch"><b>${esc(c.n)}</b>${c.weak ? '<span class="cc wk" title="Esta torre o héroe no tiene combos muy buenos">Sinergia floja</span>' : ''}<span class="cc">${c.mine ? 'Mío' : COMBO_CAT[c.cat]}</span><button class="fv${st.fav[c.id] ? ' on' : ''}" title="${st.fav[c.id] ? 'Quitar de favoritos' : 'Añadir a favoritos'}">★</button></div>
       <div class="cp">${c.p.map((q, i) => { const it = partItem(q); return `${i ? '<span class="plus">+</span>' : ''}<div class="pt" data-id="${it ? it.id : ''}" title="Ver ficha">
         <img src="${it ? esc(it.img) : ''}" alt="">${q.n > 1 ? `<span class="pn">×${q.n}</span>` : ''}<b>${it ? esc(it.name) : '?'}</b><small>${q.h ? 'Héroe' : `${q.b.join('-')} · ${esc(partUp(q))}`}</small></div>`; }).join('')}</div>
       ${c.weak ? `<p class="cwk">${ic('warn')}<span><b>No tiene mejores combos.</b> ${esc(c.weak)}</span></p>` : ''}${c.why ? `<p class="cw">${esc(c.why)}</p>` : ''}${c.tip ? `<p class="ct">${ic('note')}${esc(c.tip)}</p>` : ''}
-      <div class="cf"><span>Coste total (${PDIF[d][0]}): <b>${fmt$(comboCost(c, d))}</b></span>${c.mine ? `<span class="ca"><button data-a="edit">${ic('pencil')}Editar</button><button data-a="del">${ic('x')}Borrar</button></span>` : ''}</div>`;
+      ${cht ? `<p class="cch ${chv}">${ic(chv === 'no' ? 'x' : 'shield')}<span>${esc(cht)}</span></p>` : ''}
+      <div class="cf"><span>Coste total (${PDIF[d][0]}): <b>${fmt$(comboCost(c, d))}</b></span><span class="chb ${chv}" title="${esc(cht || 'Funciona igual en CHIMPS')}">${ic(chv === 'no' ? 'x' : chv === 'si' ? 'check' : 'shield')}${CHL[chv]}</span>${c.mine ? `<span class="ca"><button data-a="edit">${ic('pencil')}Editar</button><button data-a="del">${ic('x')}Borrar</button></span>` : ''}</div>`;
     card.onclick = e => {
       if (e.target.closest('.fv')) { const s = comboState(); if (s.fav[c.id]) delete s.fav[c.id]; else { s.fav[c.id] = 1; popSound(false); } saveState('combos', s); render(); return; }
       const a = e.target.closest('[data-a]');

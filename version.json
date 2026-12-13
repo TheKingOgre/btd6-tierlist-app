@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "apk": "https://github.com/TheKingOgre/btd6-tierlist-app/releases/download/v1.3/TierListBTD6.apk",
-  "notes": "35 combos: al menos uno para cada torre y cada héroe, y aviso de «sinergia floja» cuando no hay combos realmente buenos."
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apk": "https://github.com/TheKingOgre/btd6-tierlist-app/releases/download/v1.4/TierListBTD6.apk",
+  "notes": "Combos: cada uno indica si vale en CHIMPS, y hay un filtro para ver solo los que valen."
 }
