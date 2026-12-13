@@ -851,6 +851,9 @@
   .cmb .cf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-top: 6px; border-top: 2px dashed #1c2b3d33; padding-top: 6px; }
   .cmb .cf b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 17px; }
   .cmb .ca { margin-left: auto; display: flex; gap: 6px; }
+  .cmb .cc.wk { background: #ffe1c4; border-color: #b4581b; color: #8a3d0c; }
+  .cmb .cwk { margin: 4px 0; font-size: 12.5px; line-height: 1.35; display: flex; gap: 6px; background: #fff0dc; border: 2px solid #e2a15d; border-radius: 10px; padding: 5px 8px; }
+  .cmb .cwk .ico { width: 16px; height: 16px; flex: none; margin-top: 1px; }
   .cmbe { padding: 30px; text-align: center; color: var(--muted); }
   #filters select { font: inherit; font-size: 13px; padding: 3px 6px; border: 2px solid var(--ink); border-radius: 10px; background: var(--field); }
   .dlg .box.cmbed { max-width: 560px; width: calc(100% - 32px); max-height: 90vh; overflow: auto; }
@@ -1038,7 +1041,7 @@ const BOARDS = {
   insta:  { label: 'Insta Monkeys', special: true,
             note: 'Tu colección de Insta Monkeys: marca qué combinaciones de mejoras tienes de cada torre. Hay 64 por torre (de 0-0-0 a las de nivel 5). Se guarda sola.' },
   combos: { label: 'Combos', special: true,
-            note: 'Torres que funcionan mejor juntas, con el porqué de cada combo (mecánicas comprobadas con los textos del juego v58) y lo que cuestan. Pulsa una torre para ver su ficha y la estrella para guardar tus favoritos. También puedes crear los tuyos.' },
+            note: 'Al menos un combo para cada torre y cada héroe: qué funciona mejor junto, con el porqué de cada combo (mecánicas comprobadas con los textos del juego v58) y lo que cuestan. Si una torre o héroe no tiene combos realmente buenos, se avisa con «Sinergia floja». Pulsa una torre para ver su ficha y la estrella para guardar tus favoritos. También puedes crear los tuyos.' },
 };
 const LISTS = { towers: D.towers, paths: D.paths, paragons: D.paragons, heroes: D.heroes };
 const ALL_ITEMS = [...D.towers, ...D.paths, ...D.paragons, ...D.heroes];
@@ -1455,6 +1458,86 @@ const COMBOS = [
     p: [{ t: 'druid', b: [1, 4, 0] }, { t: 'farm', b: [0, 0, 0], n: 3 }],
     why: 'Con Recompensa de la jungla (0-4-x), el druida da dinero y vidas al final de cada ronda, y dinero extra por cada granja de plátanos que tenga cerca.',
     tip: 'No vale en CHIMPS, donde no hay granjas. Mejora las granjas si además quieres más plátanos.' },
+  { id: 'silas-hielo', n: 'Invierno de Silas', cat: 'heroe',
+    p: [{ h: 'hero-silas' }, { t: 'ice', b: [2, 0, 4] }, { t: 'skywarden', b: [0, 2, 3] }],
+    why: 'Silas es el héroe del hielo. Desde el nivel 2, los Monos de hielo de su radio lanzan fragmentos de hielo extra; desde el 5 congelan durante más tiempo, y desde el 8 aumenta el alcance de todos los Monos de hielo y de los Guardacielos con Cadena de frío (0-3-x). Su habilidad Cascada helada también sale de esas torres.',
+    tip: 'Desde el nivel 13, los nivel 5 de hielo son más baratos y puedes tener un cuarto.' },
+  { id: 'gwen-fuego', n: 'Todo arde', cat: 'heroe',
+    p: [{ h: 'hero-gwendolin' }, { t: 'tack', b: [4, 0, 1] }, { t: 'wizard', b: [0, 3, 2] }],
+    why: 'Gwendolin mejora justo estas torres: desde el nivel 5, el Anillo de fuego (Lanzachinchetas 4-x-x), la Bengala y el Aliento de dragón (Mago 0-3-x) atacan más rápido y con más radio, el doble en el nivel 18. Su «Caliéntalo» además da fuego a los ataques de los monos cercanos.',
+    tip: 'Su habilidad Tormenta de fuego (nivel 10) da ese bonus a todos los monos del mapa.' },
+  { id: 'rosalia-taller', n: 'Taller de Rosalia', cat: 'heroe',
+    p: [{ h: 'hero-rosalia' }, { t: 'spike', b: [2, 3, 0] }, { t: 'ace', b: [2, 0, 3] }],
+    why: 'Sus «torres de taller» (Lanzachinchetas, Submarino, As del aire, Heli-piloto, Fábrica de pinchos y Trituraglobos) ganan +1 de perforación cerca del taller desde el nivel 4, y desde el 6 todas sus mejoras salen más baratas. Con muchas cerca, ella misma ataca más rápido (nivel 11).',
+    tip: 'Coloca las torres de taller dentro del radio del taller, no de Rosalia.' },
+  { id: 'churchill-aturdir', n: 'Tanque y aturdimiento', cat: 'heroe',
+    p: [{ h: 'hero-captain-churchill' }, { t: 'ninja', b: [2, 0, 3] }],
+    why: 'Desde el nivel 15, todos los ataques de Churchill hacen daño extra a los globos camuflados, de plomo, blindados y aturdidos. Las Bombas cegadoras del Ninja (0-0-3) aturden a muchos globos a la vez, y los shurikens también pegan más a los aturdidos.',
+    tip: 'Hasta el nivel 15 no se nota la sinergia: al principio Churchill va bien él solo.' },
+  { id: 'benjamin-bancos', n: 'Banca hackeada', cat: 'heroe',
+    p: [{ h: 'hero-benjamin' }, { t: 'farm', b: [0, 3, 2], n: 2 }],
+    why: 'Benjamin da dinero cada ronda y, desde el nivel 5, su Hackeo bancario hace que todos los Bancos de monos (granja 0-3-x) ganen un 5 % más. Desde el nivel 10, su habilidad duplica el dinero por globo explotado.',
+    tip: 'No vale en CHIMPS. Los bancos guardan el dinero con un 15 % de interés por ronda: cóbralos antes de que se llenen.' },
+  { id: 'pat-rugido', n: 'Rugido de Pat', cat: 'heroe',
+    p: [{ h: 'hero-pat-fusty' }, { t: 'dart', b: [0, 2, 4], n: 2 }],
+    why: 'El Rugido de ánimo de Pat (nivel 3) hace que todos los monos cercanos exploten una capa más por golpe, y desde el nivel 9 también más daño. Brilla con torres que disparan muy rápido, como los Tiradores de élite (Mono de dardos 0-x-4).',
+    tip: 'Pon a Pat en medio de las torres que más disparan.' },
+  { id: 'ezili-magos', n: 'Tótem de Ezili', cat: 'heroe',
+    p: [{ h: 'hero-ezili' }, { t: 'wizard', b: [4, 2, 0] }],
+    why: 'Desde el nivel 7, el Tótem de sacrificio de Ezili da a los monos cercanos camuflaje, más perforación, alcance, velocidad de ataque y velocidad de proyectil, sobre todo a los Monos magos.',
+    tip: 'El tótem cuesta 10 vidas (solo 1 desde el nivel 16).' },
+  { id: 'etienne-glaives', n: 'Dron vigía', cat: 'heroe',
+    p: [{ h: 'hero-etienne' }, { t: 'boomerang', b: [4, 2, 0] }],
+    why: 'Etienne da +10 % de alcance a los monos de su radio (+20 % desde el nivel 16) y, desde el nivel 8, detección de camuflaje a todos los monos del mapa. Los M.O.A.R. Glaives (Bumerán 4-x-x) no ven camuflados: con Etienne ya no les hace falta.',
+    tip: 'Sirve igual para cualquier torre fuerte sin camuflaje, como las bombas.' },
+  { id: 'sauda-frenar', n: 'Espadas sobre globos lentos', cat: 'heroe',
+    p: [{ h: 'hero-sauda' }, { t: 'bloonscrapper', b: [2, 2, 0] }],
+    why: 'Desde el nivel 11, Sauda hace daño extra a cualquier globo frenado, inmovilizado o que esté recibiendo daño continuo de otros monos. El Trituraglobos frena a todos los que tiene cerca.',
+    tip: 'El Lanzapegamento también funciona: frena y su pegamento corrosivo hace daño continuo.' },
+  { id: 'geraldo-dardos', n: 'Tienda de Geraldo', cat: 'heroe',
+    p: [{ h: 'hero-geraldo' }, { t: 'dart', b: [0, 2, 0] }],
+    why: 'Desde el nivel 6, Geraldo vende la Capa de héroe gastada, que convierte un Mono de dardos de nivel 2 o menos en un Supermono (mejorable hasta nivel 3). La Piedra de afilar (nivel 5) da más perforación a las torres de daño afilado.',
+    tip: 'Desde el nivel 9, su Fertilizante también mejora las granjas.' },
+  { id: 'dan-viento', n: 'Vendaval de Dan', cat: 'heroe',
+    p: [{ h: 'hero-dan-dmonke' }, { t: 'heli', b: [0, 3, 2] }, { t: 'druid', b: [3, 0, 1] }],
+    why: 'Desde el nivel 15, Dan D\'Monke hace que todos los efectos de viento y distracción de los monos empujen más lejos a los globos. El Corriente descendente del Heli (0-3-x) y el Druida de la tormenta (3-x-x) los mandan hacia la entrada.',
+    tip: 'Su habilidad Reubicar (nivel 7) te deja mover una torre, por ejemplo el Heli, a donde haga falta.' },
+  { id: 'quincy-bombas', n: 'Quincy de inicio', cat: 'heroe',
+    p: [{ h: 'hero-quincy' }, { t: 'bomb', b: [2, 0, 2] }],
+    weak: 'Quincy no potencia a ninguna torre: es un héroe barato que va bien solo al principio de la partida.',
+    why: 'Un compañero práctico es un Lanzabombas, que cubre lo que a él le cuesta: los grupos grandes y los globos de plomo.',
+    tip: 'Su habilidad Disparo rápido (nivel 3) triplica su velocidad un rato: guárdala para las rondas difíciles.' },
+  { id: 'corvus-frenar', n: 'Maná de Corvus', cat: 'heroe',
+    p: [{ h: 'hero-corvus' }, { t: 'glue', b: [0, 2, 2] }],
+    weak: 'Corvus no potencia a otras torres: juega solo, cerca del camino, con su Espíritu y sus hechizos.',
+    why: 'Los globos que pasan cerca de él quedan malditos y, al explotar, le dan maná. Un Lanzapegamento que los frene hace que pasen más tiempo a su lado.',
+    tip: 'El Espíritu puede atacar en cualquier punto del mapa: mándalo donde más falte.' },
+  { id: 'psi-raptor', n: 'Psi y aturdimiento', cat: 'heroe',
+    p: [{ h: 'hero-psi' }, { t: 'beast', b: [0, 3, 0] }],
+    weak: 'Psi casi no se combina con otras torres: destruye globos uno a uno por todo el mapa, ella sola.',
+    why: 'Lo único que aporta al equipo es su Explosión psíquica (nivel 3), que aturde mucho rato a los globos cercanos. El Velociraptor hace más daño a los globos aturdidos.',
+    tip: 'Desde el nivel 20 también puede con DDT y ZOMG.' },
+  { id: 'adora-sacrificio', n: 'Sacrificio de Adora', cat: 'heroe',
+    p: [{ h: 'hero-adora' }, { t: 'dart', b: [0, 0, 0], n: 3 }],
+    weak: 'Adora no potencia a otras torres: su fuerza depende de ella misma.',
+    why: 'Desde el nivel 7, su Sacrificio de sangre sacrifica una torre para darle mucha experiencia y más alcance y cadencia un rato. Con monos de dardos baratos para sacrificar, sube de nivel mucho antes.',
+    tip: 'Cuanto más vale la torre sacrificada, más experiencia gana. Desde el nivel 20 los bonus de sacrificio duran más.' },
+  { id: 'desperado-punteria', n: 'Puntería prestada', cat: 'props',
+    p: [{ t: 'desperado', b: [0, 3, 0] }, { t: 'bomb', b: [0, 2, 4] }],
+    why: 'Con Ojo certero (0-3-0), el Desperado gana la habilidad Apuntar: la torre que elijas recibe más alcance, más precisión y detección de camuflaje. El Lanzabombas con Racimo recursivo (0-0-4) hace muchísimo daño, pero no ve camuflados.',
+    tip: 'Desde 0-4-0, los globos marcados reciben más daño y dan más dinero.' },
+  { id: 'sirena-pegamento', n: 'Melodía corrosiva', cat: 'control',
+    p: [{ t: 'mermonkey', b: [0, 2, 3] }, { t: 'glue', b: [3, 2, 0] }],
+    why: 'Melodía seductora (Mono sirena 0-0-3) hipnotiza a los globos (no a los MOAB), les quita el camuflaje y hace detonar de golpe todo el daño continuo que lleven encima. El Disolvente de globos (Lanzapegamento 3-x-x) los cubre de pegamento corrosivo, que es justo daño continuo.',
+    tip: 'Con La armonía final (0-0-5), además mejora el alcance de los héroes y la perforación de las torres mágicas cercanas.' },
+  { id: 'aldea-maelstrom', n: 'Mentoría primaria', cat: 'props',
+    p: [{ t: 'village', b: [4, 2, 0] }, { t: 'tack', b: [0, 4, 2] }],
+    why: 'Mentoría primaria (Aldea 4-x-x) da gratis las mejoras de nivel 1 a las torres primarias de su radio, más alcance y menos tiempo de recarga en sus habilidades. La Vorágine de cuchillas (Lanzachinchetas 0-4-x) es primaria y vive de su habilidad. Con 0-2-x, la aldea también les da camuflaje.',
+    tip: 'Las primarias son los Monos de dardos, el Bumerán, las bombas, las tachuelas, el hielo, el pegamento y el Desperado.' },
+  { id: 'mercado-mercantes', n: 'Mercado y mercantes', cat: 'dinero',
+    p: [{ t: 'farm', b: [0, 0, 4] }, { t: 'buccaneer', b: [0, 0, 3], n: 2 }],
+    why: 'El Mercado central (granja 0-0-4) da mucho dinero cada ronda y además un 10 % más de ingresos a todos los Mercantes (Bucanero 0-0-3).',
+    tip: 'No vale en CHIMPS. Los bucaneros necesitan agua.' },
 ];
 const comboState = () => { const s = loadState('combos'); s.mine = s.mine || []; s.fav = s.fav || {}; return s; };
 const allCombos = () => [...COMBOS, ...comboState().mine.map(c => ({ ...c, mine: true, cat: 'mine' }))];
@@ -1508,10 +1591,10 @@ function renderCombos() {
   const g = document.createElement('div'); g.className = 'cmbs'; board.appendChild(g);
   list.forEach(c => {
     const card = document.createElement('div'); card.className = 'cmb' + (c.mine ? ' mine' : ''); card.dataset.c = c.id;
-    card.innerHTML = `<div class="ch"><b>${esc(c.n)}</b><span class="cc">${c.mine ? 'Mío' : COMBO_CAT[c.cat]}</span><button class="fv${st.fav[c.id] ? ' on' : ''}" title="${st.fav[c.id] ? 'Quitar de favoritos' : 'Añadir a favoritos'}">★</button></div>
+    card.innerHTML = `<div class="ch"><b>${esc(c.n)}</b>${c.weak ? '<span class="cc wk" title="Esta torre o héroe no tiene combos muy buenos">Sinergia floja</span>' : ''}<span class="cc">${c.mine ? 'Mío' : COMBO_CAT[c.cat]}</span><button class="fv${st.fav[c.id] ? ' on' : ''}" title="${st.fav[c.id] ? 'Quitar de favoritos' : 'Añadir a favoritos'}">★</button></div>
       <div class="cp">${c.p.map((q, i) => { const it = partItem(q); return `${i ? '<span class="plus">+</span>' : ''}<div class="pt" data-id="${it ? it.id : ''}" title="Ver ficha">
         <img src="${it ? esc(it.img) : ''}" alt="">${q.n > 1 ? `<span class="pn">×${q.n}</span>` : ''}<b>${it ? esc(it.name) : '?'}</b><small>${q.h ? 'Héroe' : `${q.b.join('-')} · ${esc(partUp(q))}`}</small></div>`; }).join('')}</div>
-      ${c.why ? `<p class="cw">${esc(c.why)}</p>` : ''}${c.tip ? `<p class="ct">${ic('note')}${esc(c.tip)}</p>` : ''}
+      ${c.weak ? `<p class="cwk">${ic('warn')}<span><b>No tiene mejores combos.</b> ${esc(c.weak)}</span></p>` : ''}${c.why ? `<p class="cw">${esc(c.why)}</p>` : ''}${c.tip ? `<p class="ct">${ic('note')}${esc(c.tip)}</p>` : ''}
       <div class="cf"><span>Coste total (${PDIF[d][0]}): <b>${fmt$(comboCost(c, d))}</b></span>${c.mine ? `<span class="ca"><button data-a="edit">${ic('pencil')}Editar</button><button data-a="del">${ic('x')}Borrar</button></span>` : ''}</div>`;
     card.onclick = e => {
       if (e.target.closest('.fv')) { const s = comboState(); if (s.fav[c.id]) delete s.fav[c.id]; else { s.fav[c.id] = 1; popSound(false); } saveState('combos', s); render(); return; }
@@ -2246,7 +2329,7 @@ function showInfo(it) {
   const icb = document.getElementById('infoCmb'), cl = it.id.startsWith('para-') ? [] : combosFor(it.id);
   if (cl.length) {
     icb.hidden = false;
-    icb.innerHTML = `<b>${ic('combo')}Combina bien con…</b><div class="il">${cl.map(c => `<button data-c="${esc(c.id)}" title="${esc(c.p.map(q => partItem(q)?.name || '').join(' + '))}">${esc(c.n)}</button>`).join('')}</div>`;
+    icb.innerHTML = `<b>${ic('combo')}Combina bien con…</b><div class="il">${cl.map(c => `<button data-c="${esc(c.id)}" title="${esc(c.p.map(q => partItem(q)?.name || '').join(' + '))}${c.weak ? ' · sinergia floja' : ''}">${esc(c.n)}${c.weak ? ' <small>(floja)</small>' : ''}</button>`).join('')}</div>`;
     icb.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; document.getElementById('infoDlg').hidden = true; goCombo(b.dataset.c); };
   }
   const mv = document.getElementById('infoMove');
