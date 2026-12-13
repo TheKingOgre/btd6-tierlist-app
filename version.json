@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apk": "https://github.com/TheKingOgre/btd6-tierlist-app/releases/download/v1.1/TierListBTD6.apk",
-  "notes": "La app ahora busca actualizaciones sola al abrirse."
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apk": "https://github.com/TheKingOgre/btd6-tierlist-app/releases/download/v1.2/TierListBTD6.apk",
+  "notes": "Nueva pestaña Combos: 16 combinaciones de torres que funcionan bien juntas, con su explicación y su coste, y puedes crear las tuyas."
 }

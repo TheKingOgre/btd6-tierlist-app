@@ -827,6 +827,48 @@
   .ins .ileg { font-size: 11.5px; color: var(--muted); }
   .ins .igl { font-family: 'Lilita One', sans-serif; font-size: 15px; margin-top: 10px; } .ins .igl span { font-family: Nunito, sans-serif; font-size: 12px; font-weight: 800; color: var(--muted); }
   @media (max-width: 760px) { .ins .ig { grid-template-columns: repeat(4, 1fr); } .insta { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; } }
+  /* combos */
+  .cmbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+  .cmb { background: linear-gradient(180deg, var(--panel), var(--panel2)); border: 3px solid var(--ink); border-radius: 18px; padding: 10px 12px 12px; box-shadow: 0 4px 0 var(--ink); }
+  .cmb.mine { background: linear-gradient(180deg, #fff6d8, #ffe9a8); }
+  .cmb.flash { outline: 4px solid var(--gold-1); outline-offset: 3px; }
+  .cmb .ch { display: flex; align-items: center; gap: 8px; }
+  .cmb .ch b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 19px; flex: 1; line-height: 1.1; }
+  .cmb .cc { font-size: 11px; font-weight: 800; background: var(--field); border: 2px solid var(--ink); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+  .cmb .fv { font-size: 18px; line-height: 1; padding: 2px 7px; color: #9aa7b4; background: var(--field); }
+  .cmb .fv.on { color: #f4a312; background: #fff3c4; }
+  .cmb .cp { display: flex; align-items: stretch; gap: 4px; margin: 8px 0 6px; flex-wrap: wrap; }
+  .cmb .plus { font-family: 'Lilita One', sans-serif; font-size: 22px; align-self: center; color: var(--muted); }
+  .cmb .pt { position: relative; flex: 1 1 90px; max-width: 150px; text-align: center; background: #ffffff8c; border: 2px solid var(--ink); border-radius: 12px; padding: 4px 4px 6px; cursor: pointer; transition: transform .12s; }
+  .cmb .pt:hover { transform: translateY(-2px); }
+  .cmb .pt img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 2px 2px #0005); }
+  .cmb .pt b { display: block; font-size: 12.5px; line-height: 1.15; }
+  .cmb .pt small { display: block; font-size: 11px; color: var(--muted); font-weight: 800; line-height: 1.2; margin-top: 2px; }
+  .cmb .pt .pn { position: absolute; top: 2px; right: 4px; font-family: 'Lilita One', sans-serif; font-size: 16px; color: #fff; -webkit-text-stroke: 1px var(--ink); paint-order: stroke; }
+  .cmb .cw { margin: 4px 0; font-size: 13.5px; line-height: 1.4; }
+  .cmb .ct { margin: 4px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); display: flex; gap: 6px; }
+  .cmb .ct .ico { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+  .cmb .cf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-top: 6px; border-top: 2px dashed #1c2b3d33; padding-top: 6px; }
+  .cmb .cf b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 17px; }
+  .cmb .ca { margin-left: auto; display: flex; gap: 6px; }
+  .cmbe { padding: 30px; text-align: center; color: var(--muted); }
+  #filters select { font: inherit; font-size: 13px; padding: 3px 6px; border: 2px solid var(--ink); border-radius: 10px; background: var(--field); }
+  .dlg .box.cmbed { max-width: 560px; width: calc(100% - 32px); max-height: 90vh; overflow: auto; }
+  .cmbed .cel { display: block; font-weight: 800; font-size: 13px; margin: 8px 0; }
+  .cmbed .cel input, .cmbed .cel textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-weight: 400; margin-top: 3px; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 10px; }
+  .cmbed .cel textarea { min-height: 70px; resize: vertical; }
+  .cmbed .cer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; padding: 6px; border: 2px solid #1c2b3d33; border-radius: 12px; }
+  .cmbed .cer select { flex: 1 1 160px; font: inherit; padding: 4px; border: 2px solid var(--ink); border-radius: 10px; }
+  .cmbed .cer input[data-f="b"] { width: 64px; font: inherit; text-align: center; padding: 4px; border: 2px solid var(--ink); border-radius: 10px; }
+  .cmbed .cer input[data-f="n"] { width: 46px; font: inherit; padding: 4px; border: 2px solid var(--ink); border-radius: 10px; }
+  .cmbed .cer .cec { flex-basis: 100%; font-size: 12px; color: var(--muted); font-weight: 800; }
+  .cmbed .ceh { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .cmbed .cetot { margin: 8px 0; font-size: 14px; } .cmbed .cetot b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 18px; }
+  .cmbed .err, .cmb .err { color: #c0392b; }
+  .icmb { margin: 8px 0; } .icmb > b { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+  .icmb .il { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .icmb .il button { font-size: 12.5px; padding: 3px 10px; }
+  @media (max-width: 760px) { .cmbs { grid-template-columns: 1fr; } .cmb .pt img { width: 44px; height: 44px; } }
 </style>
 </head>
 <body>
@@ -929,6 +971,7 @@ const ICON_PATHS = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z" fill="#fff"/>',
   search: '<circle cx="11" cy="11" r="6.5" fill="#fff"/><path d="M16 16l5 5"/>',
+  combo: '<circle cx="8.5" cy="12" r="5.5" fill="#fff"/><circle cx="15.5" cy="12" r="5.5" fill="#fff" fill-opacity=".6"/>',
   medal: '<circle cx="12" cy="14" r="6" fill="#fff"/><path d="M8 3l3 6M16 3l-3 6"/><path d="M12 11.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#1c2b3d" stroke="none"/>',
 };
 const ic = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="#1c2b3d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON_PATHS[n] || ''}</svg>`;
@@ -952,7 +995,7 @@ const MEDAL = window.BTD6_MEDAL || {};
   document.addEventListener('mousemove', e => { if (cur) { if (!cur.isConnected) { cur = null; tip.hidden = true; } else place(e); } });
   document.addEventListener('click', () => setTimeout(() => { if (cur && !cur.isConnected) { cur = null; tip.hidden = true; } }));
 })();
-const TAB_ICON = { insta: 'trophy', home: 'home', towers: 'tower', heroes: 'star', chimps: 'shield', boss: 'skull', early: 'sun', rounds: 'clock', maps: 'map' };
+const TAB_ICON = { combos: 'combo', insta: 'trophy', home: 'home', towers: 'tower', heroes: 'star', chimps: 'shield', boss: 'skull', early: 'sun', rounds: 'clock', maps: 'map' };
 // icono de logro: 'm:<clave de medalla>' (imagen real del juego) o el nombre de un icono dibujado
 const achIcon = v => v.startsWith('m:') ? `<img class="ai" src="${MEDAL[v.slice(2)] || ''}" alt="">` : `<span class="ai">${ic(v)}</span>`;
 const shieldSvg = t => `<svg viewBox="0 0 66 76" aria-label="${t}"><path d="M33 3 61 12v22c0 18-12 31-28 39C17 65 5 52 5 34V12z" fill="var(--${t})" stroke="#1c2b3d" stroke-width="4" stroke-linejoin="round"/><path d="M33 9 55 16v17c0 6-1.5 11-4.5 15" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><text x="33" y="50" text-anchor="middle" font-family="Lilita One" font-size="38" fill="#fff" stroke="#1c2b3d" stroke-width="7" paint-order="stroke">${t}</text></svg>`;
@@ -994,6 +1037,8 @@ const BOARDS = {
             note: 'Tus medallas mapa a mapa: los 14 modos de Fácil, Medio y Difícil (CHIMPS incluido) y el marco negro. Clic en cada medalla para marcarla; se guarda solo. Lista de mapas de la wiki (v58); si falta alguno, añádelo abajo.' },
   insta:  { label: 'Insta Monkeys', special: true,
             note: 'Tu colección de Insta Monkeys: marca qué combinaciones de mejoras tienes de cada torre. Hay 64 por torre (de 0-0-0 a las de nivel 5). Se guarda sola.' },
+  combos: { label: 'Combos', special: true,
+            note: 'Torres que funcionan mejor juntas, con el porqué de cada combo (mecánicas comprobadas con los textos del juego v58) y lo que cuestan. Pulsa una torre para ver su ficha y la estrella para guardar tus favoritos. También puedes crear los tuyos.' },
 };
 const LISTS = { towers: D.towers, paths: D.paths, paragons: D.paragons, heroes: D.heroes };
 const ALL_ITEMS = [...D.towers, ...D.paths, ...D.paragons, ...D.heroes];
@@ -1341,6 +1386,193 @@ function openInsta(t) {
     box.querySelector('#insOk').onclick = () => { d.hidden = true; renderInsta(); };
   };
   draw(); d.hidden = false;
+}
+// --- combos de monos ---
+// Cada parte: { t: torre, b: [sup, med, inf], n: cuántas } o { h: héroe }. Mecánicas comprobadas con los textos del juego (v58).
+const COMBO_CAT = { props: 'Plomo y camuflaje', moab: 'Contra MOABs', control: 'Congelar y aturdir', grupo: 'En grupo', heroe: 'Con héroes', tarde: 'Final de partida', dinero: 'Dinero' };
+const COMBOS = [
+  { id: 'hielo-guardacielos', n: 'Hielo que se hace añicos', cat: 'control',
+    p: [{ t: 'ice', b: [4, 2, 0] }, { t: 'skywarden', b: [0, 2, 4] }],
+    why: 'El Hielo con Fragilidad (4-x-x) congela, vuelve frágiles a los globos (también a los MOAB) y les quita el plomo un momento. El camino inferior del Guardacielos está hecho para eso: hace daño extra a los congelados, rompe al instante los pequeños y, con Veredicto helado (0-x-4), cada congelado que cae deja restos que frenan y explotan.',
+    tip: 'Para el final: Guardacielos 2-0-5 (Piedad del invierno). Cuantos más globos congelados haya, más daño hace, y los MOAB congelados estallan.' },
+  { id: 'guardacielos-plasma', n: 'Tormenta de plasma', cat: 'moab',
+    p: [{ t: 'skywarden', b: [2, 4, 0] }, { t: 'super', b: [2, 0, 2] }],
+    why: 'Con Conducto galvánico (0-3-x), las flechas cargan a los globos y estos atraen los proyectiles de energía y plasma. Decreto del trueno (0-4-x) aturde hasta a los ZOMG y su habilidad electrifica a los monos cercanos. Las Ráfagas de plasma del Supermono (2-x-x) son justo ese tipo de ataque.',
+    tip: 'Con Arconte de la ira tormentosa (0-5-x), cada impacto de energía o plasma cerca de sus flechas desata rayos. El Artillero con láser o plasma (2-x-x a 4-x-x) también sirve.' },
+  { id: 'trituraglobos-glaives', n: 'Triturar y rebotar', cat: 'props',
+    p: [{ t: 'bloonscrapper', b: [0, 3, 0] }, { t: 'boomerang', b: [3, 2, 0] }],
+    why: 'La Trituradora de chatarra (0-3-0) frena muchísimo y quita a los globos el camuflaje, el plomo y el crecimiento. Los glaives rebotan por todo el camino, pero son afilados: solos no ven camuflados ni rompen plomo. Juntos limpian casi todo a mitad de partida.',
+    tip: 'Además, el Trituraglobos guarda chatarra que se convierte en dinero al acabar la ronda.' },
+  { id: 'bengala-anillo', n: 'Bengala y fuego', cat: 'props',
+    p: [{ t: 'mortar', b: [0, 2, 3] }, { t: 'tack', b: [4, 0, 1] }],
+    why: 'Los globos camuflados que toca la Bengala (0-0-3) pierden el camuflaje para siempre. El Anillo de fuego (4-x-x) hace muchísimo daño a su alrededor, pero no ve camuflados: con la bengala delante, ya no le hace falta.',
+    tip: 'Apunta el mortero a un punto del camino antes de las tachuelas.' },
+  { id: 'pegamento-escopeta', n: 'Pegamento y perdigones', cat: 'props',
+    p: [{ t: 'glue', b: [2, 4, 0] }, { t: 'dartling', b: [0, 2, 3] }],
+    why: 'El Golpe de pegamento (0-4-x) es una habilidad: pega todos los globos de la pantalla, les quita la inmunidad al plomo y hace que reciban más daño de todo mientras dura. La Escopeta del Artillero (0-0-3) es afilada y no puede con el plomo, pero durante el golpe arrasa.',
+    tip: 'Guarda la habilidad para las rondas con muchos globos de plomo o cerámica.' },
+  { id: 'ultra-rayo', n: 'Rayo potenciado', cat: 'tarde',
+    p: [{ t: 'engi', b: [0, 5, 2] }, { t: 'dartling', b: [5, 0, 2] }],
+    why: 'El Ultrapotenciador (0-5-x) acelera la torre que elijas y, cada vez que lo hace, le deja una mejora permanente que se acumula. Usado siempre sobre el Rayo de la perdición (5-x-x), al final de la partida dispara muchísimo más rápido.',
+    tip: 'Elige el rayo como objetivo cada vez que se recargue la habilidad.' },
+  { id: 'mutilar-asesino', n: 'Parar y rematar', cat: 'moab',
+    p: [{ t: 'sniper', b: [4, 0, 2] }, { t: 'bomb', b: [2, 4, 0] }],
+    why: 'Mutilar MOAB (4-x-x) inmoviliza un momento a los dirigibles. Parados, los misiles del Asesino de MOAB (0-4-x) y su habilidad no fallan.',
+    tip: 'Con Lisiador de MOAB (5-x-x), los dirigibles además reciben daño extra de todas las demás torres.' },
+  { id: 'raptor-impacto', n: 'Raptor y aturdimiento', cat: 'control',
+    p: [{ t: 'beast', b: [0, 3, 0] }, { t: 'bomb', b: [4, 0, 2] }],
+    why: 'El Velociraptor (0-3-0) hace más daño a los globos aturdidos. Impacto de globos (4-x-x) aturde a todo lo que alcanza la explosión, así que el raptor siempre pega con el daño extra.',
+    tip: 'La habilidad de Striker Jones (nivel 3) también aturde.' },
+  { id: 'rage-alquimista', n: 'Furia roja', cat: 'tarde',
+    p: [{ t: 'bloonscrapper', b: [0, 2, 4] }, { t: 'alch', b: [2, 0, 5] }],
+    why: 'La R.A.G.E. (0-0-4) se mueve por el mapa y se enfurece, ganando velocidad y daño, cada vez que se explota un globo rojo. El Alquimista maestro de globos (0-0-5) convierte en rojos todos los globos que toca, así que casi cada explosión es de un rojo y la furia no para de subir.',
+    tip: 'Con 0-2-x (Devorador de metal), la R.A.G.E. también tritura los de plomo.' },
+  { id: 'templo-sacrificios', n: 'Templo con sacrificios', cat: 'tarde',
+    p: [{ t: 'super', b: [4, 2, 0] }],
+    why: 'Al comprar el Templo del sol (4-x-x), se sacrifican las torres de su alcance. Cada clase (primarias, militares, mágicas y de apoyo) le da un ataque distinto, y cuanto más dinero sacrifiques, más fuerte será.',
+    tip: 'Antes de comprarlo, coloca a su alrededor torres de cada clase con algunas mejoras. Sin héroes ni paragones, que no se sacrifican.' },
+  { id: 'druidas-sed', n: 'Manada de druidas', cat: 'grupo',
+    p: [{ t: 'druid', b: [0, 1, 4], n: 3 }],
+    why: 'Sed de estallidos (0-0-4) da velocidad y perforación a los demás druidas de su radio y se acumula hasta 5 veces en cada druida. Un grupo de 3 a 5 druidas juntos se potencian unos a otros.',
+    tip: 'Ponlos muy pegados para que todos queden dentro del radio de los demás.' },
+  { id: 'ninjas-shinobi', n: 'Clan ninja', cat: 'grupo',
+    p: [{ t: 'ninja', b: [5, 0, 2] }, { t: 'ninja', b: [0, 3, 0], n: 4 }],
+    why: 'Cada ninja con Tácticas shinobi (0-3-0) da velocidad y perforación a los ninjas cercanos, y se acumula hasta 20 veces. Rodea al Gran maestro ninja (5-x-x) de shinobis baratos y disparará aún más rápido.',
+    tip: 'El Gran saboteador (0-5-0) también potencia a los shinobis mientras dura su habilidad.' },
+  { id: 'obyn-naturaleza', n: 'Obyn y la naturaleza', cat: 'heroe',
+    p: [{ h: 'hero-obyn-greenfoot' }, { t: 'druid', b: [4, 0, 1] }, { t: 'skywarden', b: [2, 3, 0] }],
+    why: 'Desde el nivel 2, Obyn da +1 de perforación a todos los druidas y guardacielos de su alcance. Desde el nivel 4 crea tótems que frenan un 30 % a los globos cercanos.',
+    tip: 'Ponlo en medio de las dos torres para que ambas reciban el bonus.' },
+  { id: 'striker-explosivos', n: 'Artillería de Striker', cat: 'heroe',
+    p: [{ h: 'hero-striker-jones' }, { t: 'bomb', b: [2, 3, 0] }, { t: 'mortar', b: [0, 2, 4] }],
+    why: 'Striker Jones potencia los explosivos: desde el nivel 4, todas las bombas y morteros de la pantalla disparan un 10 % más rápido. Los Proyectiles demoledores del mortero (0-0-4) quitan las propiedades especiales a casi todos los globos.',
+    tip: 'Su proyectil del nivel 3 aturde al globo que toca.' },
+  { id: 'brickell-naval', n: 'Flota de Brickell', cat: 'heroe',
+    p: [{ h: 'hero-admiral-brickell' }, { t: 'sub', b: [2, 0, 4] }, { t: 'buccaneer', b: [0, 4, 2] }],
+    why: 'La habilidad Tácticas navales de Brickell (nivel 3) acelera muchísimo a los submarinos y bucaneros cercanos, y desde el nivel 4 las torres de agua de su radio ganan perforación.',
+    tip: 'Solo en mapas con agua: Brickell solo se puede colocar en ella.' },
+  { id: 'druida-granjas', n: 'Druida de la jungla', cat: 'dinero',
+    p: [{ t: 'druid', b: [1, 4, 0] }, { t: 'farm', b: [0, 0, 0], n: 3 }],
+    why: 'Con Recompensa de la jungla (0-4-x), el druida da dinero y vidas al final de cada ronda, y dinero extra por cada granja de plátanos que tenga cerca.',
+    tip: 'No vale en CHIMPS, donde no hay granjas. Mejora las granjas si además quieres más plátanos.' },
+];
+const comboState = () => { const s = loadState('combos'); s.mine = s.mine || []; s.fav = s.fav || {}; return s; };
+const allCombos = () => [...COMBOS, ...comboState().mine.map(c => ({ ...c, mine: true, cat: 'mine' }))];
+const partId = q => q.h || q.t;
+const partItem = q => BY_ID[partId(q)];
+const partCost = (q, d) => (q.h ? priceAt(HERO_PRICE[q.h] || 0, d) : PRICES[q.t] ? buildCost(q.t, q.b, d) : 0) * (q.n || 1);
+const comboCost = (c, d) => c.p.reduce((a, q) => a + partCost(q, d), 0);
+function partUp(q) {           // nombre de la mejora más alta de esa combinación
+  if (q.h || !PRICES[q.t]) return '';
+  const k = q.b.indexOf(Math.max(...q.b)), lv = q.b[k];
+  if (!lv) return 'Sin mejoras';
+  return lv === 5 && BY_ID[`${q.t}-${k + 1}`] ? BY_ID[`${q.t}-${k + 1}`].name : upName(PRICES[q.t].p[k][lv - 1][0]);
+}
+function combosFor(id) {       // combos en los que sale esta torre o héroe
+  const tid = BY_ID[id]?.tower || id;
+  return allCombos().filter(c => c.p.some(q => partId(q) === tid));
+}
+function goCombo(cid) {
+  ui.board = 'combos'; ui.cmbCat = 'all'; ui.cmbT = 'all'; saveUi(); render();
+  const c = document.querySelector(`.cmb[data-c="${CSS.escape(cid)}"]`);
+  if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2200); }
+}
+function renderCombos() {
+  const st = comboState(), el = document.getElementById('filters'), board = document.getElementById('board');
+  const d = ui.pdif || 'medium', cat = ui.cmbCat || 'all', tf = ui.cmbT || 'all';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  el.innerHTML = `<div class="frow note">${BOARDS.combos.note}</div>`;
+  const cats = { all: 'Todos', fav: '★ Favoritos', mine: 'Mis combos', ...COMBO_CAT };
+  const row = document.createElement('div'); row.className = 'frow'; row.innerHTML = '<span class="lab">Tipo</span>';
+  Object.entries(cats).forEach(([k, v]) => { const b = document.createElement('button'); b.textContent = v; if (k === cat) b.classList.add('on'); b.onclick = () => { ui.cmbCat = k; saveUi(); render(); }; row.appendChild(b); });
+  el.appendChild(row);
+  const used = [...new Set(allCombos().flatMap(c => c.p.map(partId)))].map(id => BY_ID[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  const r2 = document.createElement('div'); r2.className = 'frow';
+  r2.innerHTML = `<span class="lab">Con</span><select id="cmbT"><option value="all">Cualquier torre o héroe</option>${used.map(it => `<option value="${it.id}"${it.id === tf ? ' selected' : ''}>${esc(it.name)}</option>`).join('')}</select>
+    <span class="lab" style="width:auto;margin-left:10px">Precios en</span><select id="cmbD">${Object.entries(PDIF).map(([k, [l]]) => `<option value="${k}"${k === d ? ' selected' : ''}>${l}</option>`).join('')}</select>
+    <button id="cmbNew" class="on" style="margin-left:auto">${ic('plus')}Crear mi combo</button>`;
+  el.appendChild(r2);
+  r2.querySelector('#cmbT').onchange = e => { ui.cmbT = e.target.value; saveUi(); render(); };
+  r2.querySelector('#cmbD').onchange = e => { ui.pdif = e.target.value; saveUi(); render(); };
+  r2.querySelector('#cmbNew').onclick = () => openComboEditor();
+
+  let list = allCombos();
+  if (cat === 'fav') list = list.filter(c => st.fav[c.id]);
+  else if (cat !== 'all') list = list.filter(c => c.cat === cat);
+  if (tf !== 'all') list = list.filter(c => c.p.some(q => partId(q) === tf));
+  board.className = ''; board.innerHTML = '';
+  if (!list.length) {
+    board.innerHTML = `<div class="cmbe">${cat === 'mine' ? 'Aún no has creado ningún combo. Pulsa <b>Crear mi combo</b> para guardar el tuyo.' : cat === 'fav' ? 'Marca con la estrella los combos que más uses y aparecerán aquí.' : 'Ningún combo coincide con estos filtros.'}</div>`;
+    return;
+  }
+  const g = document.createElement('div'); g.className = 'cmbs'; board.appendChild(g);
+  list.forEach(c => {
+    const card = document.createElement('div'); card.className = 'cmb' + (c.mine ? ' mine' : ''); card.dataset.c = c.id;
+    card.innerHTML = `<div class="ch"><b>${esc(c.n)}</b><span class="cc">${c.mine ? 'Mío' : COMBO_CAT[c.cat]}</span><button class="fv${st.fav[c.id] ? ' on' : ''}" title="${st.fav[c.id] ? 'Quitar de favoritos' : 'Añadir a favoritos'}">★</button></div>
+      <div class="cp">${c.p.map((q, i) => { const it = partItem(q); return `${i ? '<span class="plus">+</span>' : ''}<div class="pt" data-id="${it ? it.id : ''}" title="Ver ficha">
+        <img src="${it ? esc(it.img) : ''}" alt="">${q.n > 1 ? `<span class="pn">×${q.n}</span>` : ''}<b>${it ? esc(it.name) : '?'}</b><small>${q.h ? 'Héroe' : `${q.b.join('-')} · ${esc(partUp(q))}`}</small></div>`; }).join('')}</div>
+      ${c.why ? `<p class="cw">${esc(c.why)}</p>` : ''}${c.tip ? `<p class="ct">${ic('note')}${esc(c.tip)}</p>` : ''}
+      <div class="cf"><span>Coste total (${PDIF[d][0]}): <b>${fmt$(comboCost(c, d))}</b></span>${c.mine ? `<span class="ca"><button data-a="edit">${ic('pencil')}Editar</button><button data-a="del">${ic('x')}Borrar</button></span>` : ''}</div>`;
+    card.onclick = e => {
+      if (e.target.closest('.fv')) { const s = comboState(); if (s.fav[c.id]) delete s.fav[c.id]; else { s.fav[c.id] = 1; popSound(false); } saveState('combos', s); render(); return; }
+      const a = e.target.closest('[data-a]');
+      if (a?.dataset.a === 'edit') return openComboEditor(c);
+      if (a?.dataset.a === 'del') { if (!confirm(`¿Borrar el combo «${c.n}»?`)) return; const s = comboState(); s.mine = s.mine.filter(x => x.id !== c.id); delete s.fav[c.id]; saveState('combos', s); render(); toast('Combo borrado'); return; }
+      const pt = e.target.closest('.pt'); if (pt?.dataset.id && BY_ID[pt.dataset.id]) showInfo(BY_ID[pt.dataset.id]);
+    };
+    g.appendChild(card);
+  });
+}
+function openComboEditor(orig) {
+  let d = document.getElementById('cmbDlg');
+  if (!d) { d = document.createElement('div'); d.id = 'cmbDlg'; d.className = 'dlg'; d.innerHTML = '<div class="box cmbed"></div>'; document.body.appendChild(d);
+    d.onclick = e => { if (e.target === d) d.hidden = true; };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') d.hidden = true; }); }
+  const box = d.querySelector('.box');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const parts = orig ? orig.p.map(q => ({ ...q, b: q.b ? [...q.b] : undefined })) : [{ t: 'dart', b: [0, 0, 0] }, { t: 'ice', b: [0, 0, 0] }];
+  const opts = sel => `<optgroup label="Torres">${D.towers.map(t => `<option value="${t.id}"${t.id === sel ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</optgroup><optgroup label="Héroes">${D.heroes.map(h => `<option value="${h.id}"${h.id === sel ? ' selected' : ''}>${esc(h.name)}</option>`).join('')}</optgroup>`;
+  const valid = b => b.filter(x => x > 0).length <= 2 && b.filter(x => x > 2).length <= 1;
+  const draw = () => {
+    box.innerHTML = `<h3 style="margin:0 0 8px">${orig ? 'Editar combo' : 'Crear mi combo'}</h3>
+      <label class="cel">Nombre<input id="ceName" maxlength="40" value="${esc(orig?.n || '')}" placeholder="Por ejemplo: Hielo + bombas"></label>
+      <div class="celst">${parts.map((q, i) => `<div class="cer" data-i="${i}"><select data-f="id">${opts(partId(q))}</select>
+        ${q.h ? '<span class="ceh">Héroe</span>' : `<input data-f="b" value="${q.b.join('-')}" maxlength="5" title="Camino superior-medio-inferior">`}
+        <label title="Cuántas torres iguales">×<input data-f="n" type="number" min="1" max="10" value="${q.n || 1}"></label>
+        <button data-rm="${i}" title="Quitar" ${parts.length < 2 ? 'disabled' : ''}>${ic('x')}</button><small class="cec"></small></div>`).join('')}</div>
+      ${parts.length < 5 ? `<button id="ceAdd">${ic('plus')}Añadir torre o héroe</button>` : ''}
+      <label class="cel">Por qué funciona / cómo usarlo<textarea id="ceWhy" maxlength="600" placeholder="Tu explicación, cuándo lo usas, dónde colocarlo…">${esc(orig?.why || '')}</textarea></label>
+      <div class="cetot"></div>
+      <div class="acts"><button id="ceNo">Cancelar</button><button id="ceOk" class="on">${ic('check')}Guardar</button></div>`;
+    const total = () => {
+      let ok = true;
+      box.querySelectorAll('.cer').forEach((r, i) => { const q = parts[i], o = r.querySelector('.cec');
+        if (!q.h && !valid(q.b)) { o.innerHTML = '<span class="err">Como mucho dos caminos y solo uno por encima de 2</span>'; ok = false; }
+        else o.textContent = (q.h ? '' : partUp(q) + ' · ') + fmt$(partCost(q, ui.pdif || 'medium')); });
+      box.querySelector('.cetot').innerHTML = ok ? `Coste total (${PDIF[ui.pdif || 'medium'][0]}): <b>${fmt$(parts.reduce((a, q) => a + partCost(q, ui.pdif || 'medium'), 0))}</b>` : '';
+      return ok;
+    };
+    box.querySelectorAll('.cer').forEach((r, i) => {
+      r.querySelector('[data-f="id"]').onchange = e => { const v = e.target.value; parts[i] = isHeroId(v) ? { h: v, n: parts[i].n } : { t: v, b: parts[i].b || [0, 0, 0], n: parts[i].n }; draw(); };
+      const bi = r.querySelector('[data-f="b"]');
+      if (bi) bi.oninput = () => { const m = bi.value.trim().match(/^([0-5])\D*([0-5])\D*([0-5])$/); if (m) { parts[i].b = [+m[1], +m[2], +m[3]]; total(); } else r.querySelector('.cec').innerHTML = '<span class="err">Escríbelo como 4-2-0</span>'; };
+      r.querySelector('[data-f="n"]').oninput = e => { parts[i].n = Math.max(1, Math.min(10, +e.target.value || 1)); total(); };
+      const rm = r.querySelector('[data-rm]'); rm.onclick = () => { if (parts.length > 1) { parts.splice(i, 1); draw(); } };
+    });
+    const add = box.querySelector('#ceAdd'); if (add) add.onclick = () => { parts.push({ t: 'dart', b: [0, 0, 0] }); draw(); };
+    box.querySelector('#ceNo').onclick = () => { d.hidden = true; };
+    box.querySelector('#ceOk').onclick = () => {
+      if (!total()) return;
+      const n = box.querySelector('#ceName').value.trim() || parts.map(q => partItem(q)?.name || '?').join(' + ');
+      const c = { id: orig?.id || 'mio-' + Date.now().toString(36), n, p: parts.map(q => { const o = q.h ? { h: q.h } : { t: q.t, b: q.b }; if (q.n > 1) o.n = q.n; return o; }), why: box.querySelector('#ceWhy').value.trim() };
+      const s = comboState(), i = s.mine.findIndex(x => x.id === c.id);
+      if (i >= 0) s.mine[i] = c; else s.mine.push(c);
+      saveState('combos', s); d.hidden = true;
+      ui.cmbCat = 'mine'; saveUi(); if (ui.board !== 'combos') ui.board = 'combos'; render(); toast(`Combo «${esc(n)}» guardado`); popSound(false);
+    };
+    total();
+  };
+  draw(); d.hidden = false; box.querySelector('#ceName').focus();
 }
 function renderHome() {
   const st = mapState(); seedMaps(st); checkAchievements(st);
@@ -2001,6 +2233,7 @@ function showInfo(it) {
     <div class="meta">${esc(sub)}${sub ? ' · ' : ''}Rol: ${it.roles.map(r => ROLES[r]).join(', ')}</div>
     <div class="imove" id="infoMove" hidden></div>
     ${!it.id.startsWith('para-') ? '<div class="ipr" id="infoPrice"></div>' : ''}
+    <div class="icmb" id="infoCmb" hidden></div>
     <div class="inote"><b>${ic('note')}Tus notas</b><textarea id="infoNote" placeholder="Estrategias, combinaciones, por qué la tienes en este tier…"></textarea><small id="infoNoteS"></small></div>
     <dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
     <div class="meta">Resumen propio a partir de las tier lists y la wiki; orientativo.</div>
@@ -2010,6 +2243,12 @@ function showInfo(it) {
   tn.value = tNote(it.id); tns.textContent = tn.value ? 'Se guarda sola mientras escribes' : '';
   tn.oninput = () => { setTNote(it.id, tn.value); tns.textContent = 'Guardada'; document.querySelectorAll(`.card[data-id="${CSS.escape(it.id)}"]`).forEach(c => paintNote(c, it.id)); };
   const ipr = document.getElementById('infoPrice'); if (ipr) drawPrices(it, ipr);
+  const icb = document.getElementById('infoCmb'), cl = it.id.startsWith('para-') ? [] : combosFor(it.id);
+  if (cl.length) {
+    icb.hidden = false;
+    icb.innerHTML = `<b>${ic('combo')}Combina bien con…</b><div class="il">${cl.map(c => `<button data-c="${esc(c.id)}" title="${esc(c.p.map(q => partItem(q)?.name || '').join(' + '))}">${esc(c.n)}</button>`).join('')}</div>`;
+    icb.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; document.getElementById('infoDlg').hidden = true; goCombo(b.dataset.c); };
+  }
   const mv = document.getElementById('infoMove');
   if (!BOARDS[ui.board].special && ui.order !== 'def' && document.querySelector(`#board .card[data-id="${CSS.escape(it.id)}"]`)) {
     const cur = loadState(ui.board).tier[it.id] || tierIn(ui.board, it) || it.tier;
@@ -2082,6 +2321,7 @@ function render() {
   if (ui.board === 'rounds') return renderRounds();
   if (ui.board === 'home') return renderHome();
   if (ui.board === 'insta') return renderInsta();
+  if (ui.board === 'combos') return renderCombos();
   renderFilters();
   const ro = ui.order === 'def';                       // tier list original: solo lectura
   const st = ro ? { tier: {}, ord: {} } : loadState(ui.board);
@@ -2352,6 +2592,11 @@ document.querySelectorAll('svg-i').forEach(e => { e.outerHTML = ic(e.getAttribut
       out.push({ kind: k, label: KIND[k], name: it.name, keys: [it.name, it.en, k === 'path' || k === 'para' ? it.sub : '', nt], sub: nt ? sub + ' · nota: ' + nt.replace(/\s+/g, ' ').slice(0, 60) : sub,
         icon: `<span class="si"><img src="${esc(it.img)}" alt=""></span>`, go: () => goItem(it) });
     });
+    allCombos().forEach(c => {
+      const names = c.p.map(q => partItem(q)?.name || '');
+      out.push({ kind: 'combo', label: 'Combo', name: c.n, keys: [c.n, ...names, ...c.p.map(q => partItem(q)?.en || '')], sub: names.join(' + ') + (c.mine ? ' · tuyo' : ''),
+        icon: `<span class="si">${ic('combo')}</span>`, go: () => goCombo(c.id) });
+    });
     allMaps(st).forEach(m => {
       const n = medalsOf(st, m.name), v = st.done[m.name] || {}, src = (window.BTD6_MAPIMG || {})[m.name];
       const es = m.es || m.name;
@@ -2362,7 +2607,7 @@ document.querySelectorAll('svg-i').forEach(e => { e.outerHTML = ic(e.getAttribut
     return out;
   }
   let ALL = [], hits = [], sel = 0;
-  const ORDER = { tab: 0, tower: 1, hero: 2, map: 3, para: 4, path: 5 };
+  const ORDER = { tab: 0, tower: 1, hero: 2, map: 3, combo: 4, para: 5, path: 6 };
   function draw() {
     const t = norm(q.value.trim());
     if (!t) hits = ALL.filter(x => x.kind === 'tab');
@@ -2375,7 +2620,7 @@ document.querySelectorAll('svg-i').forEach(e => { e.outerHTML = ic(e.getAttribut
       }).filter(r => r.best < 9).sort((a, b) => a.best - b.best || ORDER[a.x.kind] - ORDER[b.x.kind] || a.x.name.localeCompare(b.x.name)).slice(0, 40).map(r => r.x);
     }
     sel = Math.min(sel, Math.max(0, hits.length - 1));
-    res.innerHTML = (!t ? '<div class="sh">Pestañas · escribe para buscar torres, héroes, mejoras, paragones y mapas</div>' : '') +
+    res.innerHTML = (!t ? '<div class="sh">Pestañas · escribe para buscar torres, héroes, mejoras, paragones, combos y mapas</div>' : '') +
       (hits.length ? hits.map((x, i) => `<div class="sr${i === sel ? ' on' : ''}" data-i="${i}">${x.icon}<span class="st"><b>${esc(x.name)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sk">${x.label}</span></div>`).join('')
         : `<div class="se">Nada coincide con «${esc(q.value.trim())}»</div>`);
   }

@@ -5,6 +5,7 @@ Tier list visual de **Bloons TD 6** (versión 58), hecha por un fan y en españo
 - Tier lists de torres, caminos, héroes y paragones, con arrastrar y soltar
 - Seguimiento de medallas por mapa y dificultad, rachas y logros
 - Calculadora de grado de paragón, precios de torres y héroes por dificultad
+- Combos de torres que funcionan bien juntas (y los tuyos propios)
 - Insta Monkeys, notas por torre, búsqueda rápida (Ctrl+K)
 - Exportar e importar copia de seguridad, imagen de tu progreso
 
