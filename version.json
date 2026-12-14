@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "apk": "https://github.com/TheKingOgre/btd6-tierlist-app/releases/download/v1.4/TierListBTD6.apk",
-  "notes": "Combos: cada uno indica si vale en CHIMPS, y hay un filtro para ver solo los que valen."
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apk": "https://github.com/TheKingOgre/btd6-tierlist-app/releases/download/v1.5/TierListBTD6.apk",
+  "notes": "Cada mapa tiene un botón «Monos para este mapa»: caminos, agua, monos que van bien y que no, y el héroe recomendado."
 }
